@@ -1,125 +1,193 @@
+
 <!DOCTYPE html>
 <html>
   <head>
     <title>Merry Christmas</title>
     <meta charset="utf-8">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-     body {
-      background-image: url("https://images.unsplash.com/photo-1511268011861-691ed210aae8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      min-height: 100vh;
-      margin: 30;
-    }
-    #MC{
-      color: rgb(212, 175, 55);
-    }
-    #tree{
-      color: rgb(192, 192, 192);
-    }
-    #tree-gif{
-      border: groove;
-      border-width:10px;
-      border-color: rgb(212, 175, 55);
-    }
-    #text1{
-      position:absolute;
-      top:125px;
-      left:250px;
-      color:rgb(212, 175, 55);
-    }
-    a{
-      color: rgb(212, 175, 55);
-    }
-    #merry{
-      font-family: 'Cinzel Decorative', cursive;
-    }
-    .video-container{
-      position:absolute;
-      top:250px;
-      left:250px;
-      border:groove;
-      border-width:7px;
-      border-color: rgb(22, 91, 51);
-     
-    }
-    .dropdown {
-  position: absolute;
-      top:30px;
-      left:350px;
-  display: inline-block;
-}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap" rel="stylesheet">
 
-.dropbtn {
-  background-color: rgb(22, 91, 51);
-  color: white;
-  padding: 12px 20px;
-  font-size: 16px;
-  border: 5px groove purple;
-  border-radius: 8px;
-  cursor: pointer;
-}
+    <style>
+      body {
+        background-image: url("https://images.unsplash.com/photo-1511268011861-691ed210aae8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        margin: 30px;
+      }
 
-.dropdown-content {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background-color: white;
-  min-width: 180px;
-  border: 3px groove purple;
-  border-radius: 8px;
-  z-index: 10;
-}
+      #MC {
+        color: rgb(212, 175, 55);
+      }
 
-.dropdown-content a {
-  color: rgb(22, 91, 51);
-  padding: 12px 16px;
-  display: block;
-  text-decoration: none;
-}
+      #tree {
+        color: white;
+      }
 
-.dropdown-content a:hover {
-  background-color: lightgray;
-}
+      #tree-gif {
+        border: groove;
+        border-width: 10px;
+        border-color: rgb(212, 175, 55);
+      }
 
-.dropdown:hover .dropdown-content {
-  display: block;
-  </style>
+      #text1 {
+        position: absolute;
+        top: 125px;
+        left: 250px;
+        color: rgb(212, 175, 55);
+      }
+
+      a {
+        color: rgb(212, 175, 55);
+      }
+
+      #merry {
+        font-family: 'Cinzel Decorative', cursive;
+      }
+
+      .video-container {
+        position: absolute;
+        top: 200px;
+        left: 250px;
+      }
+
+      /* Falling Christmas snow */
+      #snow-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 9998;
+      }
+
+      .snowflake {
+        position: absolute;
+        top: -20px;
+        color: white;
+        animation: snowfall linear forwards;
+        text-shadow: 0 0 5px white;
+      }
+
+      @keyframes snowfall {
+        to {
+          transform: translateY(105vh) rotate(360deg);
+        }
+      }
+
+      /* Snow button */
+      #snow-toggle {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        z-index: 9999;
+        padding: 12px 18px;
+        background: rgb(22, 91, 51);
+        color: white;
+        border: 4px groove purple;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      #snow-toggle:hover {
+        background: rgb(35, 120, 70);
+      }
+    </style>
   </head>
+
   <body>
-      <h1 id="MC">Merry Christmas!!!</h1>
-      <h2 id="tree">Tree!!!</h2>
-    <img id="tree-gif" src="https://i.pinimg.com/originals/74/aa/ef/74aaef2bdca7339c91e1ebc34abaf516.gif" alt="Merry Christmas Tree" width="200">
-  <p id="text1">
-    <strong id="merry">Merry Christmas</strong>, all!<br> 
+
+    <h1 id="MC">Merry Christmas!!!</h1>
+
+    <h2 id="tree">Tree!!!</h2>
+
+    <img
+      id="tree-gif"
+      src="https://i.pinimg.com/originals/74/aa/ef/74aaef2bdca7339c91e1ebc34abaf516.gif"
+      alt="Merry Christmas Tree"
+      width="200"
+    >
+
+    <p id="text1">
+      <strong id="merry">Merry Christmas</strong>, all!<br>
       It is a very jolly time of the year.<br>
-    But sometimes, don't you think it is very <em>quiet</em> and it needs <em>more</em> music?<br>
-    <a target="_blank" href="https://www.youtube.com/watch?v=7-RuG9Lu3sY">Listen to these songs to brighten up the mood!</a>
-  </p>
+      But sometimes, don't you think it is very
+      <em>quiet</em> and it needs <em>more</em> music?<br>
+      <a target="_blank" href="https://www.youtube.com/watch?v=7-RuG9Lu3sY">
+        Listen to these songs to brighten up the mood!
+      </a>
+    </p>
 
-<div class="video-container">
-  <iframe
-    width="350"
-    height="197"
-    src="https://www.youtube.com/embed/7-RuG9Lu3sY"
-    title="Christmas Songs"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen>
-  </iframe>
-</div>
-    <div class="dropdown">
-  <button class="dropbtn">🎄 More Pages ▼</button>
+    <div class="video-container">
+      <iframe
+        width="350"
+        height="197"
+        src="https://www.youtube.com/embed/7-RuG9Lu3sY"
+        title="Christmas Songs"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
 
-  <div class="dropdown-content">
-    <a href="index.html">Home</a>
-    <a href="food.html">Recipes</a>
-  </div>
-</div>
+    <!-- JavaScript: Falling Snow -->
+
+    <script>
+      // Create the snow layer
+      const snow = document.createElement("div");
+      snow.id = "snow-container";
+      document.body.appendChild(snow);
+
+      // Create the snow on/off button
+      const toggle = document.createElement("button");
+      toggle.id = "snow-toggle";
+      toggle.type = "button";
+      toggle.textContent = "❄️ Turn Snow Off";
+      document.body.appendChild(toggle);
+
+      let snowing = true;
+
+      // Create falling snowflakes
+      function makeSnowflake() {
+        if (!snowing || snow.childElementCount > 45) return;
+
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize =
+          (10 + Math.random() * 18) + "px";
+        flake.style.opacity = Math.random();
+        flake.style.animationDuration =
+          (4 + Math.random() * 6) + "s";
+
+        snow.appendChild(flake);
+
+        flake.addEventListener("animationend", () => {
+          flake.remove();
+        });
+      }
+
+      // Make snowflakes every 180 milliseconds
+      setInterval(makeSnowflake, 180);
+
+      // Turn snow on and off
+      toggle.addEventListener("click", () => {
+        snowing = !snowing;
+
+        toggle.textContent = snowing
+          ? "❄️ Turn Snow Off"
+          : "❄️ Turn Snow On";
+
+        if (!snowing) {
+          snow.innerHTML = "";
+        }
+      });
+    </script>
+
   </body>
 </html>

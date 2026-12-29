@@ -1,1 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Countdown to Christmas</title>
+    <meta charset="utf-8">
+    <style>
+      #days, #hours, #minutes, #seconds {
+    display: inline-block;
+    background-color: darkgreen;
+    color: gold;
+    padding: 15px;
+    margin: 5px;
+    border: 3px groove gold;
+    border-radius: 10px;
+    font-size: 25px;
+}
+    <style>
+  </head>
+    <body>
+    <h2>Countdown to Christmas 🎅</h2>
 
+<p id="countdown-message">The magic is getting closer!</p>
+
+<div>
+  <strong id="days">0</strong> Days
+  <strong id="hours">00</strong> Hours
+  <strong id="minutes">00</strong> Minutes
+  <strong id="seconds">00</strong> Seconds
+</div>
+      <script>
+function updateCountdown() {
+    const now = new Date();
+
+    let christmas = new Date(now.getFullYear(), 11, 25);
+
+    // If Christmas has passed, count down to next year
+    if (now >= christmas) {
+        christmas = new Date(now.getFullYear() + 1, 11, 25);
+    }
+
+    const difference = christmas - now;
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+
+    document.getElementById("countdown-message").textContent =
+        "Only " + days + " days until Christmas! 🎄";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+    </body>  
+</html>
